@@ -2,6 +2,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'home_model.dart';
@@ -98,16 +99,25 @@ class _HomeWidgetState extends State<HomeWidget> {
                       print('IconButton pressed ...');
                     },
                   ),
-                  Container(
-                    width: 40.0,
-                    height: 40.0,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                    ),
-                    child: Image.network(
-                      'https://images.unsplash.com/photo-1658995036365-6a814fa5e8ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NjE0OTg4NDh8&ixlib=rb-4.1.0&q=80&w=1080',
-                      fit: BoxFit.cover,
+                  InkWell(
+                    splashColor: Colors.transparent,
+                    focusColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    onTap: () async {
+                      context.pushNamed(SettingsWidget.routeName);
+                    },
+                    child: Container(
+                      width: 40.0,
+                      height: 40.0,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                      ),
+                      child: Image.network(
+                        'https://images.unsplash.com/photo-1658995036365-6a814fa5e8ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NjE0OTg4NDh8&ixlib=rb-4.1.0&q=80&w=1080',
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ].divide(SizedBox(width: 8.0)),
@@ -511,8 +521,8 @@ class _HomeWidgetState extends State<HomeWidget> {
                                 Align(
                                   alignment: AlignmentDirectional(1.0, 1.0),
                                   child: FFButtonWidget(
-                                    onPressed: () {
-                                      print('Button pressed ...');
+                                    onPressed: () async {
+                                      context.pushNamed(MapWidget.routeName);
                                     },
                                     text: 'เปิดแผนที่',
                                     options: FFButtonOptions(
@@ -564,8 +574,8 @@ class _HomeWidgetState extends State<HomeWidget> {
                     children: [
                       Expanded(
                         child: FFButtonWidget(
-                          onPressed: () {
-                            print('Button pressed ...');
+                          onPressed: () async {
+                            context.pushNamed(ReportWidget.routeName);
                           },
                           text: 'รายงานเหตุ',
                           icon: Icon(
@@ -608,8 +618,8 @@ class _HomeWidgetState extends State<HomeWidget> {
                       ),
                       Expanded(
                         child: FFButtonWidget(
-                          onPressed: () {
-                            print('Button pressed ...');
+                          onPressed: () async {
+                            context.pushNamed(DrMindAIChatWidget.routeName);
                           },
                           text: 'Dr.Mind (AI)',
                           icon: Icon(
@@ -680,25 +690,34 @@ class _HomeWidgetState extends State<HomeWidget> {
                                       .fontStyle,
                                 ),
                           ),
-                          Text(
-                            'ดูทั้งหมด',
-                            style: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  font: GoogleFonts.notoSansThai(
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.pushNamed(ResearchWidget.routeName);
+                            },
+                            child: Text(
+                              'ดูทั้งหมด',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    font: GoogleFonts.notoSansThai(
+                                      fontWeight: FontWeight.w500,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xFF1E6FFF),
+                                    fontSize: 14.0,
+                                    letterSpacing: 0.0,
                                     fontWeight: FontWeight.w500,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFF1E6FFF),
-                                  fontSize: 14.0,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.w500,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .fontStyle,
-                                ),
+                            ),
                           ),
                         ],
                       ),

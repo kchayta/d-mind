@@ -98,8 +98,8 @@ class _ReportWidgetState extends State<ReportWidget> {
               color: Color(0xFF0A2540),
               size: 24.0,
             ),
-            onPressed: () {
-              print('IconButton pressed ...');
+            onPressed: () async {
+              context.safePop();
             },
           ),
           title: Text(

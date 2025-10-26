@@ -2,6 +2,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dr_mind_a_i_chat_model.dart';
@@ -204,8 +205,8 @@ class _DrMindAIChatWidgetState extends State<DrMindAIChatWidget> {
                           ),
                         ),
                         FFButtonWidget(
-                          onPressed: () {
-                            print('Button pressed ...');
+                          onPressed: () async {
+                            context.pushNamed(EmergencyWidget.routeName);
                           },
                           text: 'โทรฉุกเฉิน',
                           options: FFButtonOptions(
